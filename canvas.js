@@ -17,13 +17,13 @@ function initialize()
     if (disclaimerWasClosed != null) document.body.removeChild(document.getElementById("disclaimer"));
 }
 
-initialize();
+//initialize();
 
 function render()
 {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    drawReference();
+    for (let i = 0; i < 3; i++) drawReference(i);
     drawGrid();
     drawCrosshair();
     drawStuff();
@@ -361,23 +361,25 @@ function drawGhost()
     }
 }
 
-function drawReference()
+function drawReference(index)
 {
-    if (reference == null) return;
+    const ref = referenceArray[index];
+    
+    if (ref.obj == null) return;
 
     
-    const refAspectRatio = reference.width / reference.height;
-    const from = v2disposSight2v2canvas({ x: (-referenceSize / 2) * refAspectRatio + referenceX, y: (-referenceSize / 2) + referenceY });
-    const to = v2disposSight2v2canvas({ x: (referenceSize / 2) * refAspectRatio + referenceX, y: (referenceSize / 2) + referenceY });
+    const refAspectRatio = ref.obj.width / ref.obj.height;
+    const from = v2disposSight2v2canvas({ x: (-ref.size / 2) * refAspectRatio + ref.x, y: (-ref.size / 2) + ref.y });
+    const to = v2disposSight2v2canvas({ x: (ref.size / 2) * refAspectRatio + ref.x, y: (ref.size / 2) + ref.y });
 
-    ctx.globalAlpha = referenceOpacity;
+    ctx.globalAlpha = ref.opacity;
     try
     {
-        ctx.drawImage(reference, from.x, from.y, to.x - from.x, to.y - from.y);
+        ctx.drawImage(ref.obj, from.x, from.y, to.x - from.x, to.y - from.y);
     }
     catch (e)
     {
-        reference = null;
+        ref.obj = null;
         alert(lang === ru ? "Картинка не найдена/не подходит!" : "Image not found/not applicable!");
     }
     ctx.globalAlpha = 1;

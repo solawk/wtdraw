@@ -1,8 +1,16 @@
-let reference = null;
-let referenceSize = 1;
-let referenceX = 0;
-let referenceY = 0;
-let referenceOpacity = 0.5;
+const referenceArray = [];
+for (let i = 0; i < 3; i++)
+{
+    referenceArray.push({
+        obj: null,
+        size: 1,
+        x: 0,
+        y: 0,
+        opacity: 0.5
+    });
+}
+
+let currentReference = 0;
 
 function setReference()
 {
@@ -11,22 +19,22 @@ function setReference()
 
 function setReferenceSize()
 {
-    referenceSize = parseFloat(el("refSize").value);
+    referenceArray[currentReference].size = parseFloat(el("refSize").value);
 }
 
 function setReferenceX()
 {
-    referenceX = parseFloat(el("refShiftX").value);
+    referenceArray[currentReference].x = parseFloat(el("refShiftX").value);
 }
 
 function setReferenceY()
 {
-    referenceY = parseFloat(el("refShiftY").value);
+    referenceArray[currentReference].y = parseFloat(el("refShiftY").value);
 }
 
 function setReferenceOpacity()
 {
-    referenceOpacity = parseFloat(el("refOpacityInput").value);
+    referenceArray[currentReference].opacity = parseFloat(el("refOpacityInput").value);
 }
 
 el("refFile").onchange = () =>
@@ -37,22 +45,39 @@ el("refFile").onchange = () =>
 function setReferenceSrc(url)
 {
     const referenceUrl = url;
-    reference = new Image();
-    reference.src = referenceUrl;
+    referenceArray[currentReference].obj = new Image();
+    referenceArray[currentReference].obj.src = referenceUrl;
 }
 
-function calc()
+function setReferenceMenu()
+{
+    el("nextRefButton").innerHTML = (currentReference + 1) + "/3 >";
+    if (referenceArray[currentReference].obj != null && typeof referenceArray[currentReference].obj.src != "undefined") 
+    {
+        el("refUrl").value = referenceArray[currentReference].obj.src;
+    }
+    else
+    {
+        el("refUrl").value = "";
+    }
+    el("refSize").value = referenceArray[currentReference].size;
+    el("refShiftX").value = referenceArray[currentReference].x;
+    el("refShiftY").value = referenceArray[currentReference].y;
+    el("refOpacityInput").value = referenceArray[currentReference].opacity;
+}
+
+/*function calc()
 {
     const canv = document.createElement("canvas");
 
-    const w = reference.width;
-    const h = reference.height;
+    const w = referenceArray[currentReference].obj.width;
+    const h = referenceArray[currentReference].obj.height;
     const pixels = w * h;
 
     canv.width = w;
     canv.height = h;
     const canvctx = canv.getContext("2d");
-    canvctx.drawImage(reference, 0, 0);
+    canvctx.drawImage(referenceArray[currentReference].obj, 0, 0);
     const data = canvctx.getImageData(0, 0, canv.width, canv.height);
     const brightnesses = [];
 
@@ -104,4 +129,4 @@ function calc()
     }
 
     console.log(id - 100);
-}
+}*/

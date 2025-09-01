@@ -8,12 +8,12 @@
 </head>
 <body style="overflow: hidden">
     <canvas id="mainCanvas" width="3840" height="2160"></canvas>
-    <div id="disclaimer" class="menuIsland" style="left: 20%; top: 30%;z-index: 10;">
+    <!--<div id="disclaimer" class="menuIsland" style="left: 20%; top: 30%;z-index: 10;">
         <hr id="disclaimerDragger" size="10px" style="background-color: lightgray">
         <span id="disclaimerText"></span>
         <br><br>
         <button id="disclaimerButton" onclick="closeDisclaimer()">Понял-принял</button>
-    </div>
+    </div>-->
     <div id="functionalMenu" class="menuIsland" style="left: 1em; top: 1em">
         <hr id="functionalMenuDragger" size="10px" style="background-color: lightgray">
         <span id="refUrlTitle"></span>: <input type="text" id="refUrl" value="">
@@ -30,6 +30,7 @@
         <input type="number" id="refShiftY" onchange="setReferenceY()" value="0" step="0.01" style="width: 4em">
         <br>
         <span id="refOpacityTitle">Непрозрачность картинки</span>:<br><input id="refOpacityInput" type="range" value="0.5" min="0" max="1" step="0.01" oninput="setReferenceOpacity()"><br>
+        <button id="nextRefButton" onclick="currentReference = (currentReference + 1) % 3; setReferenceMenu();">1/3 ></button><br>
 
         <br><br>
         <span id="saveFileNameTitle">Название файла</span>: <input type="text" id="saveFileName" value="sight"><br>
@@ -41,7 +42,8 @@
         <button id="autosaveManually" onclick="forcedSave()">Принудительно автосохранить</button><img id="saveIcon" src="save.png" style="height: 1em; opacity: 0%">
 
         <br><br>
-        <button id="exportButton" onclick="exportToClipboard()">Экспортировать</button>
+        <button id="exportButton" onclick="exportToClipboard()">Экспортировать</button><br>
+        <span id="hashtag" style="font-size: 0.8em;">Добавляйте хештег <b>#wtdraw</b> при публикации на WT Live!</span>
     </div>
     <div id="toolsMenu" class="menuIsland" style="left: 1em; bottom: 1em;">
         <hr id="toolsMenuDragger" size="10px" style="background-color: lightgray; margin: 0">
