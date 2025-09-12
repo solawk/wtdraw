@@ -209,6 +209,7 @@ const objectsList = el("objectsList");
 
 function refreshObjectsList(scrollDown)
 {
+    el("objCount").innerHTML = objects.size;
     objectsList.innerHTML = "";
 
     for (const [id, obj] of objects)
