@@ -442,6 +442,17 @@ function exportToClipboard()
     }
 }
 
+function blk2json()
+{
+    const stringRu = "Дисклеймер: эта программа сделана третьим лицом для конвертации .blk-файла готового прицела в .json-файл для работы в WTDraw. Она представляет собой .exe-файл, исполняемый на вашем компьютере. Разработчик WTDraw не несёт ответственности за функциональность и результат работы этой программы. Перейти на страницу программы на WT Live?";
+    const stringEn = "Disclaimer: this third-party program converts the .blk sight file into a .json file to work with in WTDraw. It is an .exe file, executable on your PC. WTDraw developer is not responsible for its functionality and results. Go to the program's WT Live page?";
+    
+    if (confirm(lang === ru ? stringRu : stringEn))
+    {
+        window.open("https://live.warthunder.com/post/1140580/en/", '_blank');
+    }
+}
+
 function deleteObject(id)
 {
     if (id == null) return;
